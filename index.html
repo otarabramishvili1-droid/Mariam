@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mariam ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #0f172a, black);
+    color: white;
+    font-family: monospace;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    top: 20vh;
+}
+
+h2, h3 {
+    text-shadow: 0 0 10px #ff4d6d;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background: #22c55e;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #ef4444;
+    color: white;
+    position: absolute;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+#monkey {
+    display: none;
+    font-size: 100px;
+    margin-top: 20px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Mariam... I did something crazy for you 💻❤️</h2>
+
+    <pre>
+if (you.smile == true && my.heart == racing) {
+    feelings = "real";
+}
+    </pre>
+
+    <h3>Mariam, will you be my girlfriend? 💖</h3>
+
+    <button id="yesBtn">YES 💚</button>
+    <button id="noBtn">NO 💔</button>
+
+    <div id="message"></div>
+    <div id="monkey">🐵🎉</div>
+</div>
+
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const monkey = document.getElementById("monkey");
+const music = document.getElementById("music");
+
+// YES CLICK
+yesBtn.addEventListener("click", () => {
+    document.getElementById("message").innerText =
+        "Mariam 😍 you just made me the happiest person alive ❤️";
+
+    monkey.style.display = "block";
+    music.play();
+
+    // spawn hearts
+    setInterval(createHeart, 200);
+});
+
+// NO BUTTON RUNS AWAY
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// HEART FUNCTION
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
+
